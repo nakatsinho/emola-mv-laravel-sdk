@@ -4,6 +4,7 @@ namespace Nakatsinho\EmolaMv\Tests;
 
 use Nakatsinho\EmolaMv\Facades\Emola;
 use Nakatsinho\EmolaMv\Transaction;
+use PHPUnit\Framework\Attributes\Test;
 
 class EmolaTest extends TestCase
 {
@@ -19,13 +20,13 @@ class EmolaTest extends TestCase
         parent::tearDown();
     }
 
-    /** @test */
+    #[Test]
     public function it_resolves_from_the_service_container(): void
     {
         $this->assertInstanceOf(\Nakatsinho\EmolaMv\Emola::class, $this->app->make('emola'));
     }
 
-    /** @test */
+    #[Test]
     public function c2b_fake_returns_successful_transaction(): void
     {
         $result = Emola::c2b(100.00, '258840000000', 'TXN001', 'REF001', 'Pagamento de 100 MZN');
@@ -41,7 +42,7 @@ class EmolaTest extends TestCase
         $this->assertNotEmpty($array['gwtransid']);
     }
 
-    /** @test */
+    #[Test]
     public function b2c_fake_returns_successful_transaction(): void
     {
         $result = Emola::b2c(50.00, '258840000001', 'TXN002', 'Disbursement to client');
@@ -53,7 +54,7 @@ class EmolaTest extends TestCase
         $this->assertArrayHasKey('requestId', $array['original']);
     }
 
-    /** @test */
+    #[Test]
     public function fake_with_error_code_returns_error_response(): void
     {
         Emola::reset();
@@ -66,7 +67,7 @@ class EmolaTest extends TestCase
         $this->assertEmpty($array['original']);
     }
 
-    /** @test */
+    #[Test]
     public function transaction_to_array_returns_correct_structure(): void
     {
         $result = Emola::c2b(200.00, '258840000002', 'TXN004', 'REF004', 'Test payment');
